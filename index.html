@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F2342">
+<meta name="description" content="바른검수 — 부산·울산·경남 리모델링 잔금 전 독립 제3자 하자점검 대행. 기본 점검 20만 원(30평대 이하), 현장 정밀 점검, 당일 사진·체크리스트 리포트. 시공·판매 없는 독립 검수.">
+<title>바른검수 · 부산·울산·경남 잔금 전 하자점검 신청</title>
+<!--
+  바른검수 (BAREUN INSPECTION) 신청 랜딩페이지
+  - 단일 HTML + 로컬 이미지(bareun-landing/images/hero-poster.png). 외부 CDN/폰트/스크립트 없음.
+  - FORM_URL: 구글 폼 응답 링크. 폼이 바뀌면 아래 <a class="... " data-form-url> 링크의 href만 교체하면 됩니다.
+      https://docs.google.com/forms/d/e/1FAIpQLSeGTadAPwhWGPvVW_WWhEs8aaNrBoCX6GRaTqbyT38I7T9iNg/viewform
+-->
+<style>
+/* ============================================================
+   바른검수 신청 랜딩 — 이 페이지가 무엇일 수 있는가
+   1) 도면 위에 노란 형광펜으로 표시를 남기는 현장 점검 시트
+   2) 잔금 직전 "검수필"이 찍히는 흰 종이 영수증
+   3) 네이비 유니폼의 검수원이 들고 다니는 알루미늄 클립보드
+   고른 것: 1번 — 냉정한 종이(밝은 쿨그레이 #F1F4F8) 위에 짙은 네이비 잉크(#0F2342),
+   노랑(#F5C400)은 형광펜·마킹 테이프처럼 "여기를 보라"는 부분에만 쓴다.
+   레이아웃은 체크리스트 시트처럼: 01·02 번호와 얇은 칸 선, 각진 그림자 대신 낮은 부양.
+   ============================================================ */
+:root{
+  --navy:#0F2342;
+  --navy-deep:#091730;
+  --navy-2:#18335A;
+  --navy-3:#2A4A76;
+  --yellow:#F5C400;
+  --yellow-soft:#FFF1B3;
+  --ink:#16202E;
+  --muted:#56647A;
+  --line:#D8E0EB;
+  --line-soft:#E7ECF4;
+  --bg:#F1F4F8;
+  --card:#FFFFFF;
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  word-break:keep-all;
+  padding-bottom:calc(86px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px;}
+
+/* ---------- top bar ---------- */
+.topbar{
+  background:var(--navy-deep);
+  color:#fff;
+  padding:14px 0;
+  padding-top:calc(14px + env(safe-area-inset-top));
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.brand svg{width:36px;height:36px;flex:none;}
+.brand-name{font-size:19px;font-weight:900;letter-spacing:-0.02em;line-height:1.05;}
+.brand-en{display:block;font-size:9px;font-weight:700;letter-spacing:0.18em;color:#AEBBD0;margin-top:3px;}
+.top-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:800;color:var(--navy);
+  background:var(--yellow);border-radius:999px;padding:7px 12px;white-space:nowrap;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(120% 70% at 88% 0%, rgba(245,196,0,.20), rgba(245,196,0,0) 58%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color:#fff;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,0));
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,0));
+}
+.hero .wrap{position:relative;padding-top:26px;padding-bottom:30px;}
+.hero-grid{display:grid;gap:24px;align-items:center;}
+.eyebrow{
+  display:inline-block;font-size:14px;font-weight:800;color:var(--yellow);
+  letter-spacing:-0.01em;margin:0 0 10px;
+}
+.hero h1{
+  margin:0 0 12px;font-size:34px;line-height:1.2;font-weight:900;letter-spacing:-0.035em;
+}
+.hero h1 .hl{
+  background:linear-gradient(transparent 58%, rgba(245,196,0,.95) 58%, rgba(245,196,0,.95) 94%, transparent 94%);
+  color:#fff;padding:0 2px;
+}
+.hero-sub{margin:0 0 20px;font-size:16px;color:#C6D1E2;line-height:1.6;}
+.hero-sub strong{color:#fff;font-weight:800;}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:54px;padding:12px 18px;border-radius:14px;border:0;
+  font-family:inherit;font-size:17px;font-weight:900;letter-spacing:-0.01em;
+  text-decoration:none;cursor:pointer;transition:transform .08s ease, box-shadow .15s ease;
+}
+.btn:active{transform:scale(.985);}
+.btn-yellow{background:var(--yellow);color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.22);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn svg{width:18px;height:18px;flex:none;}
+.hero-cta-note{margin:10px 0 0;font-size:13px;color:#9FB0C8;text-align:center;}
+
+.poster-frame{
+  margin:0;background:#fff;border-radius:22px;padding:8px;
+  box-shadow:0 26px 50px rgba(0,0,0,.42);
+  max-width:430px;margin-left:auto;margin-right:auto;
+}
+.poster-frame img{width:100%;height:auto;border-radius:16px;}
+
+.hero-points{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;
+}
+.hp{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:14px 8px 13px;text-align:center;min-width:0;
+}
+.hp b{display:block;font-size:16px;font-weight:900;color:var(--yellow);letter-spacing:-0.02em;line-height:1.25;}
+.hp span{display:block;margin-top:5px;font-size:12px;color:#C6D1E2;line-height:1.35;}
+
+/* ---------- sections ---------- */
+section.block{padding:34px 0 6px;scroll-margin-top:12px;}
+.sec-head{margin:0 0 16px;}
+.sec-kicker{
+  display:inline-flex;align-items:baseline;gap:8px;
+  font-size:13px;font-weight:800;color:var(--navy-3);letter-spacing:0.06em;
+}
+.sec-kicker::before{content:"";width:18px;height:3px;background:var(--yellow);border-radius:2px;align-self:center;}
+.sec-head h2{margin:6px 0 4px;font-size:24px;font-weight:900;letter-spacing:-0.03em;line-height:1.25;color:var(--navy);}
+.sec-head p{margin:0;font-size:14.5px;color:var(--muted);}
+
+/* ---------- price ---------- */
+.price-main{
+  position:relative;background:var(--navy);color:#fff;border-radius:var(--radius);
+  padding:24px 20px 22px;overflow:hidden;
+}
+.price-main::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle, rgba(245,196,0,.24), rgba(245,196,0,0) 70%);
+}
+.price-main .pm-top{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#C6D1E2;}
+.price-main .pm-top i{font-style:normal;background:var(--yellow);color:var(--navy);font-size:12px;font-weight:900;padding:3px 8px;border-radius:6px;}
+.price-main .pm-amount{display:flex;align-items:baseline;gap:6px;margin:8px 0 4px;}
+.price-main .pm-amount strong{font-size:52px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1;}
+.price-main .pm-amount span{font-size:20px;font-weight:800;color:var(--yellow);}
+.price-main .pm-desc{margin:0 0 14px;font-size:15px;color:#C6D1E2;}
+.price-main ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:9px;}
+.price-main li{display:flex;align-items:flex-start;gap:9px;font-size:15px;color:#fff;line-height:1.45;}
+.price-main li svg{width:18px;height:18px;flex:none;margin-top:2px;}
+
+.addons{display:grid;gap:8px;margin-top:10px;}
+.addon{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;
+}
+.addon .a-name{font-size:15px;font-weight:800;color:var(--ink);line-height:1.3;}
+.addon .a-note{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px;}
+.addon .a-price{flex:none;font-size:16px;font-weight:900;color:var(--navy);white-space:nowrap;letter-spacing:-0.02em;}
+.price-foot{margin:12px 0 0;font-size:12.5px;color:var(--muted);}
+.deposit-note{
+  display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;
+  background:var(--yellow-soft);border:1px solid #EBCB52;border-radius:16px;padding:13px 15px;
+}
+.deposit-note .dp-ic{
+  flex:none;width:30px;height:30px;border-radius:9px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+}
+.deposit-note .dp-ic svg{width:18px;height:18px;color:var(--yellow);}
+.deposit-note b{display:block;font-size:15px;font-weight:900;color:var(--navy);letter-spacing:-0.02em;line-height:1.35;}
+.deposit-note span{display:block;font-size:13px;color:#5E5215;font-weight:600;line-height:1.45;margin-top:2px;}
+
+/* ---------- fields ---------- */
+.fields{display:grid;grid-template-columns:1fr;gap:10px;}
+.field{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:15px 14px 14px;display:flex;gap:12px;align-items:flex-start;min-width:0;
+}
+.field-ic{
+  width:42px;height:42px;flex:none;border-radius:12px;background:var(--yellow);
+  display:flex;align-items:center;justify-content:center;
+}
+.field-ic svg{width:24px;height:24px;color:var(--navy);}
+.field b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.01em;color:var(--ink);line-height:1.35;}
+.field span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;}
+
+/* ---------- steps ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:step;}
+.steps li{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:15px 16px 15px 62px;min-height:64px;
+}
+.steps li .no{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;border-radius:10px;background:var(--navy);color:var(--yellow);
+  display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;
+}
+.steps li b{display:block;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.35;}
+.steps li span{display:block;font-size:13px;color:var(--muted);margin-top:2px;}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:8px;}
+.faq details{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;
+  padding:16px 16px;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.4;
+  min-height:52px;-webkit-tap-highlight-color:transparent;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary .q{
+  flex:none;width:24px;height:24px;border-radius:8px;background:var(--navy);color:var(--yellow);
+  font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:0;
+}
+.faq summary .plus{
+  margin-left:auto;flex:none;width:22px;height:22px;position:relative;margin-top:2px;
+}
+.faq summary .plus::before,.faq summary .plus::after{
+  content:"";position:absolute;background:var(--navy);border-radius:2px;transition:transform .15s ease;
+}
+.faq summary .plus::before{left:5px;top:10px;width:12px;height:2px;}
+.faq summary .plus::after{left:10px;top:5px;width:2px;height:12px;}
+.faq details[open] summary .plus::after{transform:rotate(90deg);}
+.faq .a{margin:0;padding:0 16px 16px 50px;font-size:14.5px;color:var(--muted);line-height:1.6;}
+
+/* ---------- apply ---------- */
+.apply-box{
+  background:linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color:#fff;border-radius:24px;padding:26px 20px 22px;position:relative;overflow:hidden;
+}
+.apply-box::after{
+  content:"";position:absolute;left:-60px;bottom:-70px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle, rgba(245,196,0,.18), rgba(245,196,0,0) 70%);pointer-events:none;
+}
+.apply-box > *{position:relative;}
+.apply-box h2{margin:0 0 6px;font-size:24px;font-weight:900;letter-spacing:-0.03em;line-height:1.25;}
+.apply-box p{margin:0 0 14px;font-size:14.5px;color:#C6D1E2;}
+.apply-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px;}
+.apply-list li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#fff;}
+.apply-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow);flex:none;margin-top:8px;}
+.apply-box .btn-yellow{box-shadow:0 10px 26px rgba(0,0,0,.35);}
+.apply-note{margin:10px 0 0;font-size:12.5px;color:#9FB0C8;text-align:center;}
+
+/* ---------- footer ---------- */
+.footer{padding:26px 0 18px;text-align:center;}
+.footer .f-brand{font-size:15px;font-weight:900;color:var(--navy);letter-spacing:-0.01em;}
+.footer .f-line{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.55;}
+.footer .f-legal{
+  margin:14px auto 0;max-width:620px;font-size:12px;color:#6B7789;line-height:1.55;
+  border-top:1px solid var(--line);padding-top:12px;
+}
+
+/* ---------- sticky cta ---------- */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(9,23,48,.96);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid rgba(255,255,255,.10);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.sticky-inner{max-width:520px;margin:0 auto;}
+.sticky-cta .btn{min-height:52px;font-size:16.5px;border-radius:14px;}
+
+/* ---------- wide (tablet / desktop / view-only link) ---------- */
+@media (min-width:760px){
+  .wrap{padding:0 28px;}
+  .hero .wrap{padding-top:44px;padding-bottom:46px;}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:40px;}
+  .hero h1{font-size:46px;}
+  .hero-sub{font-size:18px;}
+  .hero .btn{width:auto;display:inline-flex;padding:12px 30px;}
+  .hero-cta-note{text-align:left;}
+  .poster-frame{max-width:440px;}
+  .hero-points{margin-top:26px;gap:12px;}
+  .hp{padding:16px 10px;}
+  .hp b{font-size:18px;}
+  .hp span{font-size:13px;}
+  section.block{padding:52px 0 6px;}
+  .sec-head h2{font-size:30px;}
+  .price-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start;}
+  .addons{margin-top:0;}
+  .price-main{padding:30px 28px 26px;}
+  .fields{grid-template-columns:repeat(3,1fr);}
+  .steps{grid-template-columns:repeat(4,1fr);}
+  .steps li{padding:56px 16px 18px;}
+  .steps li .no{left:16px;top:14px;transform:none;width:32px;height:32px;font-size:15px;}
+  .apply-box{padding:38px 40px 34px;}
+  .apply-box h2{font-size:30px;}
+  .apply-box .btn-yellow{width:auto;display:inline-flex;padding:14px 38px;}
+  .sticky-inner{max-width:420px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="바른검수 홈으로">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4.5 42 15.5v17L24 43.5 6 32.5v-17L24 4.5Z" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M15 24.5l6.2 6.2L33.5 18" fill="none" stroke="#F5C400" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>
+        <span class="brand-name">바른검수</span>
+        <span class="brand-en">BAREUN INSPECTION</span>
+      </span>
+    </a>
+    <span class="top-badge">부산·울산·경남</span>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">공사의 끝, 검수의 시작</p>
+        <h1>공사 잔금 전,<br><span class="hl">점검</span>부터 받으세요</h1>
+        <p class="hero-sub"><strong>부산·울산·경남</strong> 리모델링 잔금 전<br>독립 제3자 하자점검 대행</p>
+        <!-- FORM_URL: 아래 href를 구글 폼 응답 링크로 교체 -->
+        <a class="btn btn-yellow" data-form-url href="https://docs.google.com/forms/d/e/1FAIpQLSeGTadAPwhWGPvVW_WWhEs8aaNrBoCX6GRaTqbyT38I7T9iNg/viewform" target="_blank" rel="noopener">
+          간편 점검 신청하기
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="hero-cta-note">온라인 신청서 작성 · 1분이면 충분합니다</p>
+      </div>
+
+      <figure class="poster-frame">
+        <img src="images/hero-poster.png" width="896" height="1119" alt="바른검수 포스터 — 공사 잔금 전, 점검부터 받으세요. 기본 점검비 20만원 (30평대 이하), 인테리어 하자점검 대행: 창호 설치 상태, 중문 수평 및 개폐 상태, 실리콘 마감, 몰딩 및 도배 마감, 타일 마감. 독립적인 검수, 현장 사진 제공, 부산·울산·경남 출장 서비스.">
+      </figure>
+    </div>
+
+    <div class="hero-points">
+      <div class="hp"><b>기본 20만 원</b><span>30평대 이하</span></div>
+      <div class="hp"><b>당일 리포트</b><span>사진 + 체크리스트</span></div>
+      <div class="hp"><b>독립 검수</b><span>시공·판매 없음</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICE ================= -->
+<section class="block" id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">01 · 점검 비용</div>
+      <h2>가격 &amp; 포함 내역</h2>
+      <p>현장 상황에 따라 추가 비용이 생길 경우, 방문 전에 먼저 안내해 드립니다.</p>
+    </div>
+
+    <div class="deposit-note">
+      <div class="dp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/><path d="M7 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div>
+        <b>예약금 5만 원 (점검 당일 잔금에서 차감)</b>
+        <span>점검 확정 시 안내해 드리며, 점검 당일 결제 금액에서 5만 원을 그대로 빼 드립니다.</span>
+      </div>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-main">
+        <div class="pm-top"><i>기본</i> 기본 점검</div>
+        <div class="pm-amount"><strong>20</strong><span>만 원</span></div>
+        <p class="pm-desc">30평대 이하 · 현장 방문 점검 · 당일 사진·체크리스트 리포트</p>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F5C400"/><path d="M7.5 12.3l3 3 6-6.4" stroke="#0F2342" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>현장 방문 정밀 점검</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F5C400"/><path d="M7.5 12.3l3 3 6-6.4" stroke="#0F2342" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>하자 부위 사진 촬영 &amp; 표시</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F5C400"/><path d="M7.5 12.3l3 3 6-6.4" stroke="#0F2342" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>당일 사진·체크리스트 리포트 전달</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F5C400"/><path d="M7.5 12.3l3 3 6-6.4" stroke="#0F2342" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>시공사 보수 협의용 정리 자료</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="addons">
+        <div class="addon">
+          <div><span class="a-name">40평대 이상</span><span class="a-note">현장·구조 협의</span></div>
+          <div class="a-price">+5~10만 원</div>
+        </div>
+        <div class="addon">
+          <div><span class="a-name">보수 후 재점검</span><span class="a-note">선택 · 재방문 확인</span></div>
+          <div class="a-price">+9만 원</div>
+        </div>
+        <div class="addon">
+          <div><span class="a-name">주말·야간·원거리</span><span class="a-note">별도 안내</span></div>
+          <div class="a-price">+3~5만 원</div>
+        </div>
+      </div>
+    </div>
+    <p class="price-foot">* 모든 금액은 현장 점검 기준이며, 정확한 금액은 신청 후 일정과 함께 안내해 드립니다.</p>
+  </div>
+</section>
+
+<!-- ================= FIELDS ================= -->
+<section class="block" id="fields">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">02 · 점검 분야</div>
+      <h2>이런 곳을 꼼꼼히 봅니다</h2>
+      <p>잔금 전에 놓치기 쉬운 6가지 분야를 체크리스트로 확인합니다.</p>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <div class="field-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div><b>창호 설치 상태</b><span>수평·수직, 개폐와 잠금, 코킹과 배수까지</span></div>
+      </div>
+      <div class="field">
+        <div class="field-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="12" height="18" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M15 12h4M17 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 12h1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </div>
+        <div><b>중문 수평·개폐</b><span>수평·수직, 부드러운 개폐, 레일과 댐퍼</span></div>
+      </div>
+      <div class="field">
+        <div class="field-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8a4 4 0 0 1 4-4h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 20v-9a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 2.5"/></svg>
+        </div>
+        <div><b>실리콘 마감</b><span>창틀·문틀·욕실 코킹의 들뜸, 끊김, 오염</span></div>
+      </div>
+      <div class="field">
+        <div class="field-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-5 8 5v11" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 20v-7h8v7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div><b>몰딩·도배 마감</b><span>이음새, 기포·주름, 모서리와 스위치 주변</span></div>
+      </div>
+      <div class="field">
+        <div class="field-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M3.5 9h17M3.5 15h17M9 3.5v17M15 3.5v17" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div><b>타일 마감</b><span>들뜸·구배(물고임), 단차, 줄눈과 균열</span></div>
+      </div>
+      <div class="field">
+        <div class="field-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13 2.5 5 13.5h5.5L9.5 21.5 19 10h-5.8L13 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <div><b>방문·바닥 마감</b><span>방문 손잡이·문틀 수평, 바닥 마루·장판 들뜸과 찍힘</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="block" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">03 · 진행 순서</div>
+      <h2>신청부터 리포트까지 4단계</h2>
+      <p>복잡한 절차 없이, 잔금일 전에 깔끔하게 끝냅니다.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <span class="no">1</span>
+        <b>간편 신청</b>
+        <span>지역·평형·예상 잔금일만 입력</span>
+      </li>
+      <li>
+        <span class="no">2</span>
+        <b>일정·금액 확정</b>
+        <span>가능한 점검 일정과 금액 안내 · 예약금 5만 원</span>
+      </li>
+      <li>
+        <span class="no">3</span>
+        <b>현장 정밀 점검</b>
+        <span>현장 분야별 꼼꼼히 확인</span>
+      </li>
+      <li>
+        <span class="no">4</span>
+        <b>당일 사진 리포트</b>
+        <span>사진과 체크리스트로 정리 전달</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">04 · 자주 묻는 질문</div>
+      <h2>신청 전에 많이 묻는 것들</h2>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary><span class="q">Q</span>시공·수리를 권유하나요?<span class="plus" aria-hidden="true"></span></summary>
+        <p class="a">아니요. 바른검수는 시공·판매와 무관한 독립 제3자 검수입니다. 하자 부위와 상태를 기록해 드릴 뿐, 특정 업체나 보수를 권유하지 않습니다.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>법적 감정서인가요?<span class="plus" aria-hidden="true"></span></summary>
+        <p class="a">아니요. 시공사 보수 협의를 돕는 현장 확인·사진 기록 리포트입니다. 법적 효력이 있는 감정서·소송용 서류가 아닙니다.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>어떤 지역까지 출장 가나요?<span class="plus" aria-hidden="true"></span></summary>
+        <p class="a">부산·울산·경남 전지역 출장 가능합니다. 그 외 지역이나 원거리는 별도 안내해 드립니다.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>잔금일 며칠 전에 신청하면 좋나요?<span class="plus" aria-hidden="true"></span></summary>
+        <p class="a">잔금 지급 2~7일 전 예약을 추천합니다. 보수 협의 시간을 남겨 두고 점검을 받는 것이 가장 좋습니다.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>예약금이 있나요?<span class="plus" aria-hidden="true"></span></summary>
+        <p class="a">네, 예약금은 <strong>5만 원</strong>입니다. 점검 확정 시 안내해 드리며, <strong>점검 당일 잔금에서 차감</strong>됩니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPLY ================= -->
+<section class="block" id="apply">
+  <div class="wrap">
+    <div class="apply-box">
+      <h2>간편 점검 신청</h2>
+      <p>아래 내용만 남겨 주시면 일정과 금액을 안내해 드립니다.</p>
+      <ul class="apply-list">
+        <li>현장 지역 / 동네 (예: 부산 해운대구, 울산 남구, 경남 김해시)</li>
+        <li>평형 (20평대 이하 · 30평대 · 40평대 이상)</li>
+        <li>점검 희망 구분 (기본 · 보수 후 재점검 · 상담 후 결정)</li>
+        <li>예상 잔금일 / 희망 점검일</li>
+        <li>연락받으실 전화번호</li>
+      </ul>
+      <!-- FORM_URL: 아래 href를 구글 폼 응답 링크로 교체 -->
+      <a class="btn btn-yellow" data-form-url href="https://docs.google.com/forms/d/e/1FAIpQLSeGTadAPwhWGPvVW_WWhEs8aaNrBoCX6GRaTqbyT38I7T9iNg/viewform" target="_blank" rel="noopener">
+        구글 폼으로 간편 신청하기
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="apply-note">별도 앱 설치 없이 1분 · 예약금 5만 원은 점검 당일 잔금에서 차감됩니다</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-brand">바른검수 · BAREUN INSPECTION</div>
+    <div class="f-line">공사의 끝, 검수의 시작<br>부산·울산·경남 리모델링 잔금 전 독립 제3자 하자점검 대행</div>
+    <p class="f-legal">본 서비스는 잔금 지급 전 시공사와의 보수 협의를 돕기 위한 현장 확인·사진 기록 리포트이며, 법적 효력이 있는 하자 감정서·소송용 서류가 아닙니다.</p>
+  </div>
+</footer>
+
+<!-- ================= STICKY CTA ================= -->
+<div class="sticky-cta">
+  <div class="sticky-inner">
+    <!-- FORM_URL: 아래 href를 구글 폼 응답 링크로 교체 -->
+    <a class="btn btn-yellow" data-form-url href="https://docs.google.com/forms/d/e/1FAIpQLSeGTadAPwhWGPvVW_WWhEs8aaNrBoCX6GRaTqbyT38I7T9iNg/viewform" target="_blank" rel="noopener">간편 점검 신청하기</a>
+  </div>
+</div>
+
+</body>
+</html>
